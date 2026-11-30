@@ -1,0 +1,45 @@
+<Layouts.app flash={@flash}>
+  <div class="space-y-6">
+    <h1 class="text-3xl font-bold tracking-tight">Todos os Vídeos</h1>
+
+    <div class="overflow-x-auto rounded-lg border border-base-300 bg-base-100">
+      <table class="table w-full">
+        <thead>
+          <tr class="border-b border-base-300 bg-base-200/50 text-left">
+            <th class="py-3 px-4 font-semibold">ID</th>
+            <th class="py-3 px-4 font-semibold">Título</th>
+            <th class="py-3 px-4 font-semibold">URL</th>
+            <th class="py-3 px-4 font-semibold">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            :for={video <- @videos}
+            class="border-b border-base-200 last:border-b-0 hover:bg-base-200/30"
+          >
+            <td class="py-3 px-4 font-medium">{video.id}</td>
+            <td class="py-3 px-4">{video.title}</td>
+            <td class="py-3 px-4">
+              <a
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-base-content/80 hover:text-primary underline decoration-base-content/30 underline-offset-2"
+              >
+                {video.url}
+              </a>
+            </td>
+            <td class="py-3 px-4">
+              <.link
+                navigate={~p"/videos/#{video.id}"}
+                class="text-blue-600 dark:text-blue-400 underline hover:opacity-80 font-medium"
+              >
+                Ver
+              </.link>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Layouts.app>
