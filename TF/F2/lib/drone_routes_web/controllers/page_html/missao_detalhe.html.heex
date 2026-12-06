@@ -1,0 +1,30 @@
+<.app_shell active_nav={@active_nav}>
+  <section>
+    <h2>Detalhe da missão</h2>
+    <div id="resumo-missao" data-mission-id={@mission_id}>Carregando missão...</div>
+    <p class="erro" id="erro-detalhe"></p>
+    <a class="botao" href={~p"/missoes"}>Voltar para missões</a>
+  </section>
+
+  <div class="duas-colunas">
+    <section>
+      <h2>Pernas de voo</h2>
+      <ol id="lista-pernas"></ol>
+    </section>
+
+    <section>
+      <h2>Visualização</h2>
+      <svg
+        id="grafico-missao"
+        class="grafico"
+        viewBox="0 0 300 300"
+        role="img"
+        aria-label="Plano cartesiano com as pernas de voo da missão, cada uma em uma cor"
+      ></svg>
+      <p>
+        Cada cor é uma perna: sai do ponto de carregamento (quadrado vermelho), visita os pontos
+        (coordenadas em metros) e volta.
+      </p>
+    </section>
+  </div>
+</.app_shell>
