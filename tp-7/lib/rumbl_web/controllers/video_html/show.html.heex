@@ -1,0 +1,57 @@
+<Layouts.app flash={@flash}>
+  <div class="space-y-6">
+    <div class="space-y-3">
+      <h1 class="text-3xl font-bold tracking-tight">Vídeo {@video.id}</h1>
+
+      <dl class="space-y-1.5 text-base">
+        <div class="flex gap-2">
+          <dt class="font-semibold">ID:</dt>
+          <dd>{@video.id}</dd>
+        </div>
+        <div class="flex gap-2">
+          <dt class="font-semibold">Título:</dt>
+          <dd>{@video.title}</dd>
+        </div>
+        <div class="flex gap-2">
+          <dt class="font-semibold">URL:</dt>
+          <dd>
+            <a
+              href={@video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-blue-600 dark:text-blue-400 underline hover:opacity-80"
+            >
+              {@video.url}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <a
+      href={@video.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={"Abrir vídeo #{@video.title}"}
+      class="group relative flex aspect-video w-full items-center justify-center rounded-xl border border-base-300 bg-base-300/70 transition hover:bg-base-300"
+    >
+      <div class="flex flex-col items-center gap-3">
+        <span class="flex size-16 items-center justify-center rounded-full bg-slate-700 text-white shadow-md transition group-hover:scale-105 group-hover:bg-orange-600">
+          <.icon name="hero-play-solid" class="size-8 ml-0.5" />
+        </span>
+        <span class="text-sm font-medium text-base-content/75">
+          Assistir {@video.title}
+        </span>
+      </div>
+    </a>
+
+    <div>
+      <.link
+        navigate={~p"/videos"}
+        class="text-sm text-blue-600 dark:text-blue-400 underline hover:opacity-80"
+      >
+        &larr; Voltar para Todos os Vídeos
+      </.link>
+    </div>
+  </div>
+</Layouts.app>

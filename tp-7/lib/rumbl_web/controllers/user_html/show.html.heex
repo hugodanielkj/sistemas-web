@@ -1,0 +1,42 @@
+<Layouts.app flash={@flash}>
+  <div class="space-y-6">
+    <div class="space-y-1">
+      <h1 class="text-3xl font-bold tracking-tight">Showing User</h1>
+      <p class="text-base-content/80 text-lg">
+        <.user user={@user} />
+      </p>
+    </div>
+
+    <div class="rounded-lg border border-base-300 bg-base-100 p-6 space-y-2 text-sm">
+      <p><span class="font-semibold">ID:</span> {@user.id}</p>
+      <p><span class="font-semibold">Nome:</span> {@user.name}</p>
+      <p>
+        <span class="font-semibold">Username:</span>
+        <code class="font-mono">@{@user.username}</code>
+      </p>
+    </div>
+
+    <div class="flex gap-4">
+      <.link
+        navigate={~p"/users/#{@user}/edit"}
+        class="text-sm text-blue-600 dark:text-blue-400 underline hover:opacity-80"
+      >
+        Editar
+      </.link>
+      <.link
+        href={~p"/users/#{@user}"}
+        method="delete"
+        data-confirm="Tem certeza que deseja deletar este usuário?"
+        class="text-sm text-red-600 dark:text-red-400 underline hover:opacity-80"
+      >
+        Deletar
+      </.link>
+      <.link
+        navigate={~p"/users"}
+        class="text-sm text-blue-600 dark:text-blue-400 underline hover:opacity-80"
+      >
+        &larr; Voltar para usuários
+      </.link>
+    </div>
+  </div>
+</Layouts.app>

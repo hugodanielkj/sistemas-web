@@ -1,0 +1,42 @@
+<Layouts.app flash={@flash}>
+  <section class="phx-hero rounded-2xl border border-base-300 bg-base-200/70 px-8 py-12 text-center space-y-3">
+    <h1 class="text-4xl font-bold tracking-tight">
+      {gettext("Welcome to %{name}!", name: "Rumbl.io")}
+    </h1>
+    <p class="text-lg text-base-content/70">Rumbl out loud.</p>
+  </section>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+    <.link
+      navigate={~p"/users"}
+      class="group rounded-xl border border-base-300 bg-base-100 p-6 hover:border-primary/60 hover:shadow-sm transition space-y-2"
+    >
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold group-hover:text-primary transition">Usuários</h2>
+        <.icon
+          name="hero-users"
+          class="size-5 text-base-content/60 group-hover:text-primary transition"
+        />
+      </div>
+      <p class="text-sm text-base-content/70">
+        Explore a listagem e visualização individual do contexto <code class="font-mono">Rumbl.Accounts</code>.
+      </p>
+    </.link>
+
+    <.link
+      navigate={~p"/videos"}
+      class="group rounded-xl border border-base-300 bg-base-100 p-6 hover:border-primary/60 hover:shadow-sm transition space-y-2"
+    >
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold group-hover:text-primary transition">Todos os Vídeos</h2>
+        <.icon
+          name="hero-video-camera"
+          class="size-5 text-base-content/60 group-hover:text-primary transition"
+        />
+      </div>
+      <p class="text-sm text-base-content/70">
+        Explore a listagem e detalhes do domínio de vídeos no contexto <code class="font-mono">Rumbl.Multimedia</code>.
+      </p>
+    </.link>
+  </div>
+</Layouts.app>

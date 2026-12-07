@@ -1,0 +1,14 @@
+<Layouts.app flash={@flash}>
+  <div class="space-y-6">
+    <h1 class="text-3xl font-bold tracking-tight">New User</h1>
+
+    <.user_form changeset={@changeset} action={~p"/users"} submit_label="Create User" />
+
+    <.link
+      navigate={~p"/users"}
+      class="text-sm text-blue-600 dark:text-blue-400 underline hover:opacity-80"
+    >
+      &larr; Voltar para usuários
+    </.link>
+  </div>
+</Layouts.app>

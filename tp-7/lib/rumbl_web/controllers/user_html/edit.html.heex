@@ -1,0 +1,16 @@
+<Layouts.app flash={@flash}>
+  <div class="space-y-6">
+    <h1 class="text-3xl font-bold tracking-tight">Edit User</h1>
+
+    <%!-- Como o @user já existe no banco, o <.form> gera um campo
+         oculto _method=put e o roteador envia para a ação update/2 --%>
+    <.user_form changeset={@changeset} action={~p"/users/#{@user}"} submit_label="Save User" />
+
+    <.link
+      navigate={~p"/users"}
+      class="text-sm text-blue-600 dark:text-blue-400 underline hover:opacity-80"
+    >
+      &larr; Voltar para usuários
+    </.link>
+  </div>
+</Layouts.app>

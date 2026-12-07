@@ -1,0 +1,55 @@
+<Layouts.app flash={@flash}>
+  <div class="space-y-6">
+    <div class="flex items-center justify-between">
+      <h1 class="text-3xl font-bold tracking-tight">Listing Users</h1>
+      <.button navigate={~p"/users/new"} variant="primary">New User</.button>
+    </div>
+
+    <div class="overflow-x-auto rounded-lg border border-base-300 bg-base-100">
+      <table class="table w-full">
+        <thead>
+          <tr class="border-b border-base-300 bg-base-200/50 text-left">
+            <th class="py-3 px-4 font-semibold">Usuário</th>
+            <th class="py-3 px-4 font-semibold">Username</th>
+            <th class="py-3 px-4 font-semibold text-right">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            :for={user <- @users}
+            id={"user-#{user.id}"}
+            class="border-b border-base-200 last:border-b-0 hover:bg-base-200/30"
+          >
+            <td class="py-3 px-4"><.user user={user} /></td>
+            <td class="py-3 px-4 font-mono text-sm text-base-content/70">@{user.username}</td>
+            <td class="py-3 px-4 text-right space-x-3">
+              <.link
+                navigate={~p"/users/#{user}"}
+                class="text-blue-600 dark:text-blue-400 underline hover:opacity-80 font-medium"
+              >
+                View
+              </.link>
+              <.link
+                navigate={~p"/users/#{user}/edit"}
+                class="text-blue-600 dark:text-blue-400 underline hover:opacity-80 font-medium"
+              >
+                Edit
+              </.link>
+              <.link
+                href={~p"/users/#{user}"}
+                method="delete"
+                data-confirm="Tem certeza que deseja deletar este usuário?"
+                class="text-red-600 dark:text-red-400 underline hover:opacity-80 font-medium"
+              >
+                Delete
+              </.link>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p :if={@users == []} class="p-4 text-sm text-base-content/70">
+        Nenhum usuário cadastrado ainda.
+      </p>
+    </div>
+  </div>
+</Layouts.app>
