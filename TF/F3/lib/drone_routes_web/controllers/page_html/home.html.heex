@@ -1,0 +1,52 @@
+<header>
+  <h1>Sistema de Otimização de Rotas para Drones de Irrigação</h1>
+</header>
+
+<main>
+  <section>
+    <p>
+      Planeje de forma determinística e automática rotas de menor consumo de energia para os seus
+      drones de irrigação, respeitando a autonomia de bateria em cada perna de voo.
+    </p>
+  </section>
+
+  <section id="form-login">
+    <h2>Entrar</h2>
+
+    <form id="login-form">
+      <label for="login-nome">Nome</label>
+      <input type="text" id="login-nome" autocomplete="username" required />
+      <label for="login-senha">Senha</label>
+      <input type="password" id="login-senha" autocomplete="current-password" required />
+      <p class="erro" id="erro-login" role="alert"></p>
+      <button type="submit">Entrar</button>
+      <button type="button" id="mostrar-cadastro" class="secundario">Criar conta</button>
+    </form>
+  </section>
+
+  <section id="form-cadastro" style="display: none;">
+    <h2>Criar conta</h2>
+
+    <form id="cadastro-form">
+      <label for="cad-nome">Nome</label>
+      <input type="text" id="cad-nome" minlength="2" autocomplete="username" required />
+      <label for="cad-senha">Senha (mínimo 6 caracteres)</label>
+      <input type="password" id="cad-senha" minlength="6" autocomplete="new-password" required />
+      <label for="cad-confirmar">Confirmar senha</label>
+      <input
+        type="password"
+        id="cad-confirmar"
+        minlength="6"
+        autocomplete="new-password"
+        required
+      />
+      <p class="erro" id="erro-cadastro" role="alert"></p>
+      <button type="submit">Cadastrar</button>
+      <button type="button" id="mostrar-login" class="secundario">Já tenho conta</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Projeto de Desenvolvimento Web - Fase F3 (Elixir + Phoenix + PostgreSQL)</p>
+</footer>

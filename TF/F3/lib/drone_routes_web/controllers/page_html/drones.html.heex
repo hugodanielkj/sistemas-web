@@ -1,0 +1,53 @@
+<.app_shell active_nav={@active_nav}>
+  <div class="duas-colunas">
+    <section>
+      <h2>Meus drones</h2>
+
+      <p class="sucesso" id="sucesso-drone" aria-live="polite"></p>
+
+      <div class="tabela-rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+
+              <th>Consumo por irrigação (mAh)</th>
+
+              <th>Velocidade média (m/s)</th>
+
+              <th>Capacidade da bateria (mAh)</th>
+
+              <th>Ações</th>
+            </tr>
+          </thead>
+
+          <tbody id="corpo-drones"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="titulo-form-drone">Novo drone</h2>
+
+      <form id="form-drone">
+        <label for="drone-nome">Nome</label> <input type="text" id="drone-nome" required />
+        <label for="drone-consumo">Consumo por irrigação (mAh)</label>
+        <input type="number" id="drone-consumo" min="0.01" step="any" required />
+        <label for="drone-velocidade">Velocidade média (m/s)</label>
+        <input type="number" id="drone-velocidade" min="0.01" step="any" required />
+        <label for="drone-bateria">Capacidade da bateria (mAh)</label>
+        <input type="number" id="drone-bateria" min="0.01" step="any" required />
+        <p class="erro" id="erro-drone" role="alert"></p>
+        <button type="submit">Salvar</button>
+        <button
+          type="button"
+          id="cancelar-drone"
+          class="secundario"
+          style="display: none;"
+        >
+          Cancelar edição
+        </button>
+      </form>
+    </section>
+  </div>
+</.app_shell>
