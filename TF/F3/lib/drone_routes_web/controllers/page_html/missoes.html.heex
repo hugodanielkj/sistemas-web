@@ -1,0 +1,43 @@
+<.app_shell active_nav={@active_nav}>
+  <section>
+    <h2>Minhas missões</h2>
+
+    <div class="tabela-rolagem">
+      <table>
+        <thead>
+          <tr>
+            <th>Drone</th>
+
+            <th>Mapa</th>
+
+            <th>Pernas</th>
+
+            <th>Consumo total (mAh)</th>
+
+            <th>Distância (m)</th>
+
+            <th>Tempo (s)</th>
+
+            <th>Ação</th>
+          </tr>
+        </thead>
+
+        <tbody id="corpo-missoes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Calcular nova missão</h2>
+
+    <form id="form-missao">
+      <label for="select-drone">Drone</label> <select id="select-drone"></select>
+      <label for="select-mapa">Mapa</label> <select id="select-mapa"></select>
+      <button type="submit" id="btn-calcular-missao" disabled>Calcular rota</button>
+    </form>
+
+    <p class="erro" id="erro-missao" role="alert"></p>
+
+    <p class="sucesso" id="aviso-missao" aria-live="polite"></p>
+  </section>
+</.app_shell>
