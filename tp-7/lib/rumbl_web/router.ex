@@ -8,6 +8,7 @@ defmodule RumblWeb.Router do
     plug :put_root_layout, html: {RumblWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
+    plug RumblWeb.Auth
   end
 
   pipeline :api do
@@ -17,7 +18,10 @@ defmodule RumblWeb.Router do
   scope "/", RumblWeb do
     pipe_through :browser
 
-    resources "/users", UserController
+    resources "/users", UserController, only: [:index, :show, :new, :create, :delete]
+    get "/users/:id/edit", UserController, :edit
+    put "/users/:id", UserController, :update
+    resources "/sessions", SessionController, only: [:new, :create, :delete]
 
     get "/videos", VideoController, :index
     get "/videos/:id", VideoController, :show

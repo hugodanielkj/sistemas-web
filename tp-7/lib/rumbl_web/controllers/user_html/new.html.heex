@@ -1,8 +1,13 @@
-<Layouts.app flash={@flash}>
+<Layouts.app flash={@flash} current_user={@current_user}>
   <div class="space-y-6">
     <h1 class="text-3xl font-bold tracking-tight">New User</h1>
 
-    <.user_form changeset={@changeset} action={~p"/users"} submit_label="Create User" />
+    <.user_form
+      changeset={@changeset}
+      action={~p"/users"}
+      submit_label="Create User"
+      show_password={true}
+    />
 
     <.link
       navigate={~p"/users"}

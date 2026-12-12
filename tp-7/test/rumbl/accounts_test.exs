@@ -81,4 +81,39 @@ defmodule Rumbl.AccountsTest do
       assert is_nil(Accounts.get_user(user.id))
     end
   end
+
+  describe "registro e autenticação (Unidade 4.4)" do
+    test "registration_changeset/2 rejeita senha com menos de 6 caracteres" do
+      changeset =
+        User.registration_changeset(%User{}, %{
+          name: "Max",
+          username: "max",
+          password: "123"
+        })
+
+      refute changeset.valid?
+      assert "should be at least 6 character(s)" in errors_on(changeset).password
+    end
+
+    test "register_user/1 salva password_hash com Pbkdf2 e autentica corretamente" do
+      assert {:ok, %User{} = user} =
+               Accounts.register_user(%{
+                 name: "Max",
+                 username: "max",
+                 password: "asecret"
+               })
+
+      assert is_binary(user.password_hash)
+      assert user.password_hash != "asecret"
+      assert Pbkdf2.verify_pass("asecret", user.password_hash)
+
+      assert {:ok, %User{id: id}} = Accounts.authenticate_by_username_and_pass("max", "asecret")
+      assert id == user.id
+
+      assert {:error, :unauthorized} = Accounts.authenticate_by_username_and_pass("max", "wrong")
+
+      assert {:error, :not_found} =
+               Accounts.authenticate_by_username_and_pass("nobody", "asecret")
+    end
+  end
 end

@@ -17,6 +17,7 @@ defmodule RumblWeb.UserHTML do
   attr :changeset, Ecto.Changeset, required: true
   attr :action, :string, required: true
   attr :submit_label, :string, required: true
+  attr :show_password, :boolean, default: false
 
   def user_form(assigns) do
     ~H"""
@@ -30,6 +31,9 @@ defmodule RumblWeb.UserHTML do
       </div>
       <div>
         <.input field={f[:username]} type="text" placeholder="Username" />
+      </div>
+      <div :if={@show_password}>
+        <.input field={f[:password]} type="password" placeholder="Password" />
       </div>
       <div>
         <.button variant="primary">{@submit_label}</.button>

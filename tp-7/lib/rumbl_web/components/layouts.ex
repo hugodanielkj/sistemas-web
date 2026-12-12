@@ -26,10 +26,7 @@ defmodule RumblWeb.Layouts do
 
   """
   attr :flash, :map, required: true, doc: "the map of flash messages"
-
-  attr :current_scope, :map,
-    default: nil,
-    doc: "the current [scope](https://phoenix.hexdocs.pm/scopes.html)"
+  attr :current_user, :map, default: nil
 
   slot :inner_block, required: true
 
@@ -74,11 +71,43 @@ defmodule RumblWeb.Layouts do
         </div>
       </aside>
 
-      <main class="flex-1 px-6 py-8 sm:px-10 lg:px-12">
-        <div class="mx-auto max-w-4xl space-y-6">
-          {render_slot(@inner_block)}
-        </div>
-      </main>
+      <div class="flex-1 flex flex-col">
+        <header class="px-6 py-4 sm:px-10 lg:px-12 border-b border-base-300 bg-base-100">
+          <div class="mx-auto max-w-4xl flex items-center justify-end">
+            <nav class="flex items-center gap-4 text-sm font-medium">
+              <%= if @current_user do %>
+                <span class="font-semibold text-base-content">{@current_user.username}</span>
+                <.link
+                  href={~p"/sessions/#{@current_user}"}
+                  method="delete"
+                  class="text-red-600 dark:text-red-400 hover:underline"
+                >
+                  Log out
+                </.link>
+              <% else %>
+                <.link
+                  navigate={~p"/users/new"}
+                  class="text-base-content/80 hover:text-primary transition"
+                >
+                  Register
+                </.link>
+                <.link
+                  navigate={~p"/sessions/new"}
+                  class="text-primary hover:underline font-semibold"
+                >
+                  Log in
+                </.link>
+              <% end %>
+            </nav>
+          </div>
+        </header>
+
+        <main class="flex-1 px-6 py-8 sm:px-10 lg:px-12">
+          <div class="mx-auto max-w-4xl space-y-6">
+            {render_slot(@inner_block)}
+          </div>
+        </main>
+      </div>
     </div>
 
     <.flash_group flash={@flash} />
